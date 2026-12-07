@@ -1,5 +1,5 @@
-"""Rain: on from the first minute the station measures rain (or its detector, where it reports one, sees it),
-off after 20 dry minutes."""
+"""Rain: on from the first minute the station measures rain (or its detector, where it reports one, sees it,
+or the radar shows 0.5 mm/h or more there), off after 20 dry minutes."""
 
 from __future__ import annotations
 
@@ -34,6 +34,7 @@ class KmaRain(KmaEntity, BinarySensorEntity):
             "rain_15m": data["rain_15m"],
             "rain_60m": data["rain_60m"],
             "rain_today": data["rain_today"],
+            "radar": data.get("radar"),  # mm/h on the radar at the station, every 5 minutes
             "recent": data["recent"],  # mm per 10 minutes over the last 2 hours, oldest first
             "wet": data["wet"],  # minutes with rain in each of those bins
             "station": self.coordinator.station["ko"],
