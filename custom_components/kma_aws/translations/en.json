@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "KMA API Hub key",
+        "description": "Paste the authentication key from apihub.kma.go.kr (My page). On the API Hub, apply for 'AWS minute data' (방재기상관측 AWS 매분자료) and 'Surface station information' (지상관측 지점정보) first; approval is automatic.",
+        "data": { "api_key": "API key" }
+      },
+      "station": {
+        "title": "Station",
+        "description": "The nearest stations to your home come first. Type to search for another one.",
+        "data": { "station": "AWS station" }
+      }
+    },
+    "error": {
+      "invalid_auth": "The KMA API Hub rejected this key.",
+      "not_applied": "The key works, but this API has not been applied for yet. Apply for 'AWS minute data' and 'Surface station information' on apihub.kma.go.kr, then try again.",
+      "cannot_connect": "Could not reach the KMA API Hub.",
+      "no_data": "No recent data came back. Try a different station.",
+      "unknown_station": "Pick a station from the list."
+    },
+    "abort": { "already_configured": "This station is already set up." }
+  },
+  "entity": {
+    "binary_sensor": {
+      "rain": { "name": "Rain", "state": { "on": "Raining", "off": "Not raining" } }
+    },
+    "sensor": {
+      "rain_15m": { "name": "Rain last 15 min" },
+      "rain_60m": { "name": "Rain last hour" },
+      "rain_today": { "name": "Rain today" },
+      "temperature": { "name": "Temperature" },
+      "humidity": { "name": "Humidity" }
+    }
+  }
+}

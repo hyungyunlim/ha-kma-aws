@@ -1,0 +1,36 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "기상청 API허브 인증키",
+        "description": "apihub.kma.go.kr 마이페이지의 인증키를 붙여 넣으세요. API허브에서 '방재기상관측(AWS) 매분자료'와 '지상관측 지점정보'를 먼저 활용신청해 두어야 해요 (자동 승인).",
+        "data": { "api_key": "인증키" }
+      },
+      "station": {
+        "title": "관측소",
+        "description": "집에서 가까운 관측소부터 보여요. 다른 곳은 이름을 입력해 찾을 수 있어요.",
+        "data": { "station": "AWS 관측소" }
+      }
+    },
+    "error": {
+      "invalid_auth": "기상청 API허브가 이 인증키를 거부했어요.",
+      "not_applied": "인증키는 맞는데 이 API 활용신청이 아직 안 됐어요. apihub.kma.go.kr에서 '방재기상관측(AWS) 매분자료'와 '지상관측 지점정보'를 활용신청한 뒤 다시 시도해 주세요.",
+      "cannot_connect": "기상청 API허브에 연결하지 못했어요.",
+      "no_data": "최근 관측 자료가 없어요. 다른 관측소를 골라 보세요.",
+      "unknown_station": "목록에서 관측소를 골라 주세요."
+    },
+    "abort": { "already_configured": "이미 추가된 관측소예요." }
+  },
+  "entity": {
+    "binary_sensor": {
+      "rain": { "name": "비", "state": { "on": "비 옴", "off": "안 옴" } }
+    },
+    "sensor": {
+      "rain_15m": { "name": "15분 강수량" },
+      "rain_60m": { "name": "1시간 강수량" },
+      "rain_today": { "name": "오늘 강수량" },
+      "temperature": { "name": "기온" },
+      "humidity": { "name": "습도" }
+    }
+  }
+}
